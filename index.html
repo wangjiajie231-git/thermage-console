@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#120f17">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="热玛吉操作台">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./probe-192.png">
+  <meta name="description" content="参照设备操作屏设计的热玛吉操作台。体验探头脉冲、制冷、振动与探头提醒。">
+  <meta name="referrer" content="no-referrer">
+  <title>热玛吉操作台 · T2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23ba96e5'/%3E%3Cpath d='M8 32 20 13h6L14 32zm10 3 12-19h7L25 35z' fill='%23151b13'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./instrument.css">
+  <link rel="stylesheet" href="./modal.css"><script defer src="./skin.js"></script>
+  <script defer src="./watch.js"></script>
+  <script defer src="./device-push.js"></script>
+  <script defer src="./web-probe.js"></script>
+  <script defer src="./pair-qr.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body class="device-page">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v9m-5.3-6a8.5 8.5 0 1 0 10.6 0"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M8 9H5v11h14V9h-3m-4 5V3M8.5 6.5 12 3l3.5 3.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm12.5-.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-watch" viewBox="0 0 24 24"><rect x="5.5" y="6" width="13" height="12" rx="4"/><path d="m8 6 1-4h6l1 4m-8 12 1 4h6l1-4m-7-5 2-2 1.5 2 2-3"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4.5 15 3-10 2 2H22"/></symbol>
+  <symbol id="i-ctrl" viewBox="0 0 24 24"><path d="M4 7h4m5 0h7M4 17h10m5 0h1"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="i-hit" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 1M10 2h4"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h4v4h-4m-3 0v-2"/></symbol>
+</defs></svg>
+<main class="machine" aria-label="热玛吉操作设备">
+ <div class="bezel"><section class="glass" aria-label="T2 操作屏">
+  <header class="machine-head">
+    <div class="device-name"><small>THERMAGE</small><h1>热玛吉操作台</h1></div>
+    <div class="t2-title" aria-label="T2 操作面板">T2</div>
+    <button class="icon-btn" id="share" aria-label="分享操作台" title="分享操作台"><svg class="ic"><use href="#i-share"/></svg><span>分享</span></button>
+  </header>
+  <div class="machine-tools">
+   <button id="modeToggle" title="切换自动或单发模式" aria-label="切换模式，当前自动模式"><span id="modeName">自动模式</span><b id="modeCode">AUTO</b></button>
+   <div class="tool-group">
+    <button class="icon-btn" id="watchOpen" title="探头设置" aria-label="探头设置"><svg class="ic"><use href="#i-watch"/></svg><span>探头</span><i id="watchLight"></i></button>
+    <button class="icon-btn" id="sound" aria-label="开启操作音" aria-pressed="false" title="开启操作音"><svg class="ic"><use href="#i-mute"/></svg></button>
+   </div>
+  </div>
+  <div class="stage-area"><div class="etch" aria-hidden="true"></div><div class="scope-axis" aria-hidden="true"></div>
+   <div class="scope"><canvas id="skinCanvas" role="img" aria-label="探头与皮肤剖面，作用层级 D3"></canvas></div>
+   <div class="depths" role="group" aria-label="作用层级"><button data-depth="D1" aria-label="作用层级 D1" aria-pressed="false">D1</button><button data-depth="D2" aria-label="作用层级 D2" aria-pressed="false">D2</button><button data-depth="D3" aria-label="作用层级 D3" aria-pressed="true">D3</button></div>
+  </div>
+  <div class="dials">
+   <div class="dial" data-dial="cool"><button class="dial-up" aria-label="提高制冷强度"><i></i></button><span class="dial-label">制冷强度</span><strong class="dial-value">3</strong><small class="dial-unit">级</small><button class="dial-down" aria-label="降低制冷强度"><i></i></button></div>
+   <div class="dial" data-dial="vibe"><button class="dial-up" aria-label="提高振动强度"><i></i></button><span class="dial-label">振动强度</span><strong class="dial-value">2</strong><small class="dial-unit">级</small><button class="dial-down" aria-label="降低振动强度"><i></i></button></div>
+  </div>
+  <div class="readouts">
+   <div class="energy-block"><div class="energy-title"><svg class="ic"><use href="#i-hit"/></svg><span>能量等级</span></div><div class="energy-row"><button id="down" aria-label="降低能量等级">−</button><div class="energy-track"><i class="energy-fill"></i><span id="level">4.5</span></div><button id="up" aria-label="提高能量等级">+</button></div></div>
+   <div class="telemetry"><div class="metric-line"><span>累计次数</span><b id="shotCount">0</b></div><div class="metric-line"><span>运行时长</span><b id="timer">00:00</b></div><div class="run-track"><i id="progressFill"></i></div></div>
+  </div>
+  <div class="action-bar"><button class="primary-run" id="run"><svg class="ic"><use href="#i-power"/></svg><span>开机</span></button><button id="manualPause" class="aux" hidden>暂停</button><button id="aux" class="aux" hidden>结束</button></div>
+  <div class="machine-status"><i></i><span id="sysText" role="status">系统待机</span></div>
+ </section></div>
+ <div class="chin"><span class="chin-brand">Thermage <small>T2</small></span><button id="powerKey" aria-label="主机开机" title="主机开机"><svg class="ic"><use href="#i-power"/></svg></button></div>
+</main>
+<div class="device-foot">治疗界面演示 · 无真实能量输出</div>
+<dialog id="watchDialog" aria-labelledby="watchTitle"><div class="sheet">
+  <div class="sheet-head"><div class="sheet-title"><svg class="ic"><use href="#i-watch"/></svg><h2 id="watchTitle">探头设置</h2></div><button class="icon-btn" data-close aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <p class="sheet-lead">让配对手表跟随探头节拍震动。</p>
+  <div class="pair-steps">
+    <button class="soft-btn fill" id="pushEnable">开启本网页通知</button>
+    <a class="soft-btn fill" id="webProbeLink" hidden target="_blank" rel="noopener noreferrer">打开探头接收网页</a>
+    <p class="probe-hint" id="pushHint">在配对手表的手机上允许网页通知，并开启手表的通知镜像和触感。</p>
+    <button class="soft-btn fill" id="testWatch">发送测试 · 20 秒后提醒</button>
+    <label class="toggle-row"><span>治疗时发送探头提醒</span><input type="checkbox" id="watchEnabled"><span class="switch" aria-hidden="true"></span></label>
+  </div>
+  <div id="watchOptions" hidden><p>连续模式约每 20 秒提醒一次。使用同一部 iPhone 时，开始下方体验后锁屏，手表将在第 20、40、60 秒接收提醒。</p><button id="lockRun" class="soft-btn fill"><svg class="ic"><use href="#i-time"/></svg>开始 70 秒锁屏治疗</button></div>
+  <details class="more-probes"><summary>用另一台设备接收</summary><p>用配表手机扫码，或将配对码填入另一台设备的接收页。</p>
+    <div class="topic-row"><input id="topic" aria-label="配对码" readonly spellcheck="false"><button class="icon-btn" id="copyTopic" aria-label="复制配对码"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+    <button class="inline-btn" id="showQr" aria-expanded="false"><svg class="ic"><use href="#i-qr"/></svg><span>显示配对二维码</span></button>
+    <div id="qrBox" hidden><canvas id="qr" aria-label="配对二维码"></canvas><small>仅给接收提醒的人扫码</small></div>
+    <button id="openReceive" class="soft-btn fill">在此设备打开接收页</button>
+  </details>
+  <p class="feedback" id="watchFeedback" role="status" hidden></p>
+</div></dialog>
+<dialog id="receiveDialog" aria-labelledby="receiveTitle"><div class="sheet"><div class="sheet-head"><h2 id="receiveTitle">接收探头脉冲</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div><p>填入或扫描操作台上的配对码。</p><div class="topic-row"><input id="receiveTopic" aria-label="来自操作台的配对码" placeholder="粘贴配对码" spellcheck="false" autocomplete="off"><button id="copyReceive" class="icon-btn" aria-label="复制配对码"><svg class="ic"><use href="#i-copy"/></svg></button></div><button class="soft-btn fill" id="receivePush">用网页通知接收</button><p id="receiveHint">允许系统通知，并在配表手机上打开手表的通知镜像。</p><button class="soft-btn fill" id="directProbe" hidden>用此设备直接震动</button><p id="directHint" hidden>保持接收页面在前台，收到脉冲时，这台设备会震动。</p><p class="feedback" id="receiveFeedback" role="status" hidden></p></div></dialog>
+<dialog id="shareDialog" aria-labelledby="shareTitle"><div class="sheet"><div class="sheet-head"><h2 id="shareTitle">分享操作台</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic"><use href="#i-close"/></svg></button></div><p id="shareHelp">朋友打开链接，就能使用自己的热玛吉操作台。</p><a id="fileDownload" class="soft-btn fill" href="./热玛吉操作台.html" download="热玛吉操作台.html" hidden>保存可转发的网页文件</a><div class="topic-row"><input id="shareUrl" aria-label="网页链接" readonly><button class="icon-btn" id="copyShare" aria-label="复制网页链接"><svg class="ic"><use href="#i-copy"/></svg></button></div></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
